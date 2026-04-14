@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-950 text-white">
+
+    <div class="w-full min-h-screen px-6 py-10 max-w-5xl mx-auto">
+
+        <!-- Header -->
+        <div class="w-full flex justify-end mb-6">
+            <a class="bg-red-600 hover:bg-red-700 transition px-4 py-2 rounded-md text-sm font-medium" href="/logout">
+                Logout
+            </a>
+        </div>
+
+        <!-- Greeting -->
+        <h3 class="text-4xl font-bold mb-2">
+            <span class="text-zinc-400">Hello</span>, <%= user.name %> 👋
+        </h3>
+
+        <h5 class="mb-8 text-zinc-400 text-sm">
+            You can create a new post.
+        </h5>
+
+        <!-- Post Form -->
+        <form action="/post" method="post" class="w-full max-w-lg">
+            <textarea
+                name="content"
+                placeholder="What's on your mind?"
+                class="w-full p-4 h-32 outline-none resize-none bg-zinc-900 border border-zinc-700 rounded-lg focus:ring-2 focus:ring-blue-600"
+            ></textarea>
+
+            <input
+                type="submit"
+                value="Create new post"
+                class="mt-3 bg-blue-600 hover:bg-blue-700 transition px-5 py-2 rounded-md text-sm font-medium cursor-pointer"
+            >
+        </form>
+
+        <!-- Posts Section -->
+        <div class="mt-10">
+            <h3 class="text-zinc-400 text-sm mb-4">Your Posts</h3>
+
+            <div class="space-y-4">
+
+                <% if(user.posts.length === 0) { %>
+                    <p class="text-zinc-500 text-sm">No posts yet. Create your first one 🚀</p>
+                <% } %>
+
+                <% user.posts.forEach(function(post){ %>
+
+                <div class="w-full max-w-lg p-5 rounded-xl border border-zinc-800 bg-zinc-900 shadow-sm hover:shadow-md transition">
+
+                    <h4 class="text-blue-400 font-semibold mb-2">
+                        @<%= user.username %>
+                    </h4>
+
+                    <p class="text-sm text-zinc-200 leading-relaxed">
+                        <%= post.content %>
+                    </p>
+
+                    <div class="flex items-center justify-between mt-4">
+
+                        <small class="text-zinc-500 text-xs">
+                            <%= (post.likes || []).length %> likes
+                        </small>
+
+                        <div class="flex gap-4 text-sm">
+
+                            <a class="text-blue-400 hover:text-blue-300 transition"
+                               href="/like/<%= post._id %>">
+
+                                <%= post.likes.some(id => id.equals(user._id)) ? "Unlike" : "Like" %>
+
+                            </a>
+
+                            <a class="text-zinc-500 hover:text-zinc-300 transition"
+                               href="/edit/<%= post._id %>">
+                                Edit
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <% }) %>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
